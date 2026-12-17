@@ -12,6 +12,7 @@ public class EnemyMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator animator;
+    private EnemyCombat combat;
     private Vector2 movement;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,6 +20,7 @@ public class EnemyMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        combat = GetComponent<EnemyCombat>();
 
         // Kalau player belum di-assign, cari otomatis berdasarkan tag
         if (player == null)
@@ -33,6 +35,15 @@ public class EnemyMovement : MonoBehaviour
     void Update()
     {
         if (player == null) return;
+
+        // Kalau sedang attack, jangan bergerak
+        if (combat != null && combat.IsAttacking)
+        {
+            movement = Vector2.zero;
+            if (animator != null)
+                animator.SetBool("IsMoving", false);
+            return;
+        }
 
         float distance = Vector2.Distance(transform.position, player.position);
 

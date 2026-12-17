@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 7123358016009016695}
   - component: {fileID: -906051693312667838}
   - component: {fileID: 7842721888790760328}
-  m_Layer: 0
+  - component: {fileID: 7261853036646400832}
+  m_Layer: 6
   m_Name: Skeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 5656793067689903948}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.451733, y: 0.7473134, z: 0}
+  m_LocalPosition: {x: -6.0251102, y: -2.1453905, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -210,12 +211,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 50
   currentHealth: 0
-  OnDamaged:
-    m_PersistentCalls:
-      m_Calls: []
-  OnDeath:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &7842721888790760328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,11 +226,26 @@ MonoBehaviour:
   attackRange: 1
   attackDamage: 10
   attackCooldown: 1.5
+  attackDuration: 0.6
   playerLayers:
     serializedVersion: 2
     m_Bits: 8
   attackPoint: {fileID: 3217525150005949191}
   attackTriggerName: Skeleton_Attack
+--- !u!114 &7261853036646400832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5656793067689903948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c5b5b3f83a6342bfed1b0fb9cbda1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deathTriggerName: Death
+  deathDelay: 1
 --- !u!1 &9194850425477174351
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -7,9 +8,8 @@ public class Health : MonoBehaviour
     public float maxHealth = 100f;
     public float currentHealth;
 
-    [Header("Events")]
-    public UnityEvent OnDamaged;
-    public UnityEvent OnDeath;
+    public event Action<float> OnDamagedEvent;
+    public event Action OnDeathEvent;
 
     private bool isDead = false;
 
@@ -24,13 +24,13 @@ public class Health : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= amount;
-        OnDamaged?.Invoke();
+        OnDamagedEvent?.Invoke(amount);
 
         if (currentHealth <= 0)
         {
             currentHealth = 0;
             isDead = true;
-            OnDeath?.Invoke();
+            OnDeathEvent?.Invoke();
         }
     }
 
@@ -38,6 +38,12 @@ public class Health : MonoBehaviour
     {
         if (isDead) return;
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+    }
+
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        isDead = false;
     }
 
     public bool IsDead() => isDead;

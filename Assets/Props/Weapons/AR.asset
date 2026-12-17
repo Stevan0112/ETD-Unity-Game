@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdf858fecc564fd4cbbf2163e3e58b4a, type: 3}
+  m_Name: AR
+  m_EditorClassIdentifier: 
+  weaponName: Weapon
+  weaponSprite: {fileID: 3797251272856746426, guid: ae3e790296f36f04780520929563bb25, type: 3}
+  damage: 8
+  fireRate: 0.2
+  projectileSpeed: 15
+  projectileLifetime: 2
+  projectilePrefab: {fileID: 1182546745520202047, guid: b33cf4ffd5d545f4585e7a95229062ce, type: 3}
+  spreadAngle: 5

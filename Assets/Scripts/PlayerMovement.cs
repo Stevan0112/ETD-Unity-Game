@@ -8,12 +8,16 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private int facingDirection = 1;
+    private SpriteRenderer spriteRenderer;
+    private WeaponController weaponController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         if (anim == null) anim = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        weaponController = GetComponent<WeaponController>();
     }
 
     // Update is called once per frame
@@ -25,7 +29,8 @@ public class PlayerMovement : MonoBehaviour
         moveInput = new Vector2(horizontal, vertical);
         if (moveInput.sqrMagnitude > 1f) moveInput.Normalize();
 
-        if((horizontal > 0 && facingDirection < 0) || (horizontal < 0 && facingDirection > 0))
+        if (weaponController == null &&
+            ((horizontal > 0 && facingDirection < 0) || (horizontal < 0 && facingDirection > 0)))
         {
             Flip();
         }
@@ -42,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
     void Flip()
     {
         facingDirection *= -1;
-        transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = facingDirection < 0;
     }
 }
